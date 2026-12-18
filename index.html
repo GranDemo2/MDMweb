@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miguel De Mora — Filmmaker</title>
+  <meta name="description" content="Miguel de Mora, filmmaker freelance en Coslada, Madrid.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Marca de agua MDM: enorme, muy tenue, detrás de todo -->
+  <div class="mdm-mark" aria-hidden="true">
+    <img src="assets/mdm-marca.png" alt="">
+  </div>
+
+  <!-- Brillo que sigue al cursor + pulso que viaja por la página -->
+  <div class="bg" aria-hidden="true">
+    <span class="bg__follow"></span>
+    <span class="bg__pulse"></span>
+  </div>
+
+  <!-- Polvo en el aire (canvas) -->
+  <canvas id="dust" class="dust" aria-hidden="true"></canvas>
+
+  <!-- Chispas al hacer clic (canvas por encima del contenido) -->
+  <canvas id="bursts" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#page">Saltar al contenido</a>
+
+  <main id="page">
+    <div class="wrap">
+
+      <!-- Cabecera: logo + Filmmaker -->
+      <section class="hero">
+        <a class="brand-link" href="index.html" aria-label="Sobre mí — página principal">
+          <img class="hero-logo" src="assets/mdm-logo.png" alt="Miguel De Mora">
+        </a>
+        <div class="tagline" aria-label="Filmmaker">
+          <span class="line"></span>
+          <span class="word">Filmmaker</span>
+          <span class="line"></span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Barra de navegación (bajo el logo, todas las páginas) -->
+    <header class="topbar">
+      <nav class="wrap topbar__nav" aria-label="Navegación principal">
+        <a href="index.html" class="is-current">Sobre mí</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+
+    <div class="wrap">
+      <!-- Sobre mí: foto + texto -->
+      <section class="about">
+        <div class="about-photo">
+          <img src="attachments/picture-1.png" alt="Miguel de Mora">
+        </div>
+        <div class="about-text">
+          <p>Soy Miguel de Mora, filmmaker freelance en Coslada, Madrid. Si tienes un proyecto en mente, ¡háblame y vemos cómo hacerlo realidad!</p>
+          <p>Transformo ideas en producciones reales, historias que saben a realidad y contenido de gran valor para marcas, empresas y profesionales.<br>🎙️ Tu compañero creativo y técnico:<br>Te acompaño a impulsar tu proyecto creativo (documental, podcast, contenido para redes o vídeo corporativo) desde el principio hasta el final.<br>📍 Estudio propio en Madrid (Coslada), equipado con estándares de cine.<br>💡 ¿Tienes un proyecto en mente?<br>✉️ ¡Cuéntame tu idea y la hacemos realidad! ☺️</p>
+          <p>Me gusta trabajar desde la cercanía, entender qué hace especial a cada historia y encontrar la mejor manera de trasladarla a imágenes. Combino creatividad, sensibilidad documental y cuidado técnico para desarrollar piezas audiovisuales con identidad propia.</p>
+          <p>Desde mi estudio en Coslada o en localización, trabajo en proyectos que van desde películas de marca y creación de contenido hasta producciones documentales y cinematográficas.</p>
+          <p>¡Hablemos!</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <p class="who">Miguel De Mora · Filmmaker</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
