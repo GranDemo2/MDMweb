@@ -390,4 +390,12 @@ if (reduce){
 newPulseCycle();
 start();
 
+/* ---------- WhatsApp anti-bot ---------- */
+(function(){
+  var btn = document.querySelector('[data-wa1]');
+  if (!btn) return;
+  var num = (btn.getAttribute('data-wa1') || '') + (btn.getAttribute('data-wa2') || '');
+  if (num) btn.setAttribute('href', 'https://wa.me/' + num);
+})();
+
 })();
