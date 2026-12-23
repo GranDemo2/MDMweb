@@ -1105,3 +1105,79 @@
 17:44:53 done  Check own-tests: No tests ran: Craft Anything doesn't know how to test this kind of project.
 17:44:53 stage Ready: Nothing to build: a static site · no tests ran.
 17:44:53 stage Ready: Nothing to build: a static site · no tests ran.
+--- Craft Anything 0.7.0: a run started 2026-12-23 18:32:54 UTC ---
+18:32:54 stage Getting the builder ready…
+18:32:54 stage Improving the build…
+18:32:56 note  Reading the investigation so far…
+18:32:56 note  Making room: summarising the earlier work…
+18:43:09 said  Voy a ver cómo están ahora los botones de contacto y el QR antes de tocar nada.
+18:43:09 start build file read: contacto.html
+18:43:09 done  build file read: contacto.html: {"lines":112,"more":false,"offset":0,"path":"contacto.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"view
+18:43:09 start build file read: app.js
+18:43:09 done  build file read: app.js: {"lines":401,"more":false,"offset":0,"path":"app.js","text":"/* ============================================================\n Miguel De Mora · Filmmaker — ap
+18:43:09 start build files search
+18:43:09 done  build files search: {"matches":[{"offset":36,"path":"COMO-EDITAR.md","text":"`<a class=\"tile\" href=\"https://www.youtube.com/watch?v=TU_VIDEO\" target=\"_blank\" rel=\"noopener\"
+18:43:12 note  Making room: summarising the earlier work…
+18:54:44 said  I've confirmed the two buttons and the QR code (image `assets/qr-whatsapp.png`). The WhatsApp number is hidden via JS (app.js, "anti-bot"). Next, I'll check the button/QR CSS and the legal page before making any changes.
+18:54:44 start build files search: styles.css
+18:54:44 done  build files search: styles.css: {"matches":[{"offset":260,"path":"styles.css","text":".contact-actions{"},{"offset":428,"path":"styles.css","text":".contact-actions{grid-template-columns:repea
+18:54:44 start build files search: styles.css
+18:54:44 done  build files search: styles.css: {"matches":[{"offset":391,"path":"styles.css","text":".qr{padding:6px 0 18px;text-align:center}"},{"offset":392,"path":"styles.css","text":".qr-title{margin:0 0
+18:54:44 start build file read: legal.html
+18:54:44 done  build file read: legal.html: {"lines":91,"more":false,"offset":0,"path":"legal.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"viewport
+18:54:44 note  Making room: summarising the earlier work…
+19:06:03 said  Tengo todo claro. Ahora leo `contacto.html` para ver el texto exacto que voy a editar (y una zona de `styles.css` para colocar el CSS nuevo junto al de los botones).
+19:06:03 start build file read: contacto.html
+19:06:03 done  build file read: contacto.html: {"lines":112,"more":false,"offset":0,"path":"contacto.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"view
+19:06:03 start build file read: styles.css
+19:06:03 done  build file read: styles.css: {"lines":15,"more":true,"offset":255,"path":"styles.css","text":".subhead .lede{margin-top:16px}\n\n/* ---------- Contacto ---------- */\n\n/* Tres botones cuad
+19:06:03 note  Making room: summarising the earlier work…
+19:17:31 said  Confirmé el texto exacto y haré las cuatro ediciones: el CTA sobre los botones, el QR envuelto en enlace a WhatsApp, el CSS nuevo, y el email en el aviso legal.
+19:17:31 start build file edit: contacto.html
+19:17:31 done  build file edit: contacto.html: {"edited":"contacto.html","replaced":1}
+19:17:31 start build file edit: contacto.html
+19:17:31 done  build file edit: contacto.html: {"edited":"contacto.html","replaced":1}
+19:17:31 start build file edit: styles.css
+19:17:31 done  build file edit: styles.css: {"edited":"styles.css","replaced":1}
+19:17:31 start build file edit: legal.html
+19:17:31 done  build file edit: legal.html: {"edited":"legal.html","replaced":1}
+19:17:31 note  Making room: summarising the earlier work…
+19:25:57 said  Cuatro ediciones hechas. Ahora compruebo leyendo las zonas cambiadas y buscando las cadenas nuevas y el email viejo:
+19:25:57 start build file read: contacto.html
+19:25:57 done  build file read: contacto.html: {"lines":45,"more":true,"offset":55,"path":"contacto.html","text":"\n <div class=\"wrap\">\n\n <p class=\"contact-cta\">Toca un botón para escribirme</p
+19:25:57 start build file read: styles.css
+19:25:57 done  build file read: styles.css: {"lines":25,"more":true,"offset":252,"path":"styles.css","text":".subhead{text-align:center;padding:64px 0 26px}\n.subhead .hero-logo{width:clamp(200px,32vw,340
+19:25:57 start build file read: legal.html
+19:25:57 done  build file read: legal.html: {"lines":12,"more":true,"offset":40,"path":"legal.html","text":" <span class=\"word\">Filmmaker</span>\n <span class=\"line\"></span>\n
+19:25:57 start build files search
+19:25:57 done  build files search: {"matches":[],"more":false,"root":"."}
+19:25:57 start build files search
+19:25:57 done  build files search: {"matches":[{"offset":58,"path":"contacto.html","text":"<p class=\"contact-cta\">Toca un botón para escribirme</p>"},{"offset":260,"path":"styles.css","text":".
+19:25:57 start build files search
+19:25:57 done  build files search: {"matches":[{"offset":60,"path":"COMO-EDITAR.md","text":"(`assets/qr-linktree.png` y `assets/qr-whatsapp.png`) y un `href`."},{"offset":162,"path":"COMO-EDITAR.
+19:25:57 start build files search
+19:25:57 done  build files search: {"matches":[{"offset":58,"path":"contacto.html","text":"<p class=\"contact-cta\">Toca un botón para escribirme</p>"}],"more":false,"root":"."}
+19:25:57 note  Making room: summarising the earlier work…
+19:31:46 said  Tres de tres verificados en la lectura. Falta confirmar la línea del email en `legal.html` (el email viejo ya da 0 coincidencias). Leo esa zona y el resto del cuerpo para asegurarme de que no ha cambiado nada más:
+19:31:46 start build file read: legal.html
+19:31:46 done  build file read: legal.html: {"lines":91,"more":false,"offset":0,"path":"legal.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"viewport
+19:31:46 note  Making room: summarising the earlier work…
+19:41:52 said  Todo verificado, incluida la pieza que faltaba:
+19:41:54 said  **`legal.html` (leído completo, 91 líneas):**
+19:41:59 said  - ✅ Email nuevo ahí está: `Correo electrónico:` + `hola@migueldemora.studio` como texto visible **y** como enlace `mailto:` (línea 67).
+19:42:07 said  - ✅ El resto intacto: Titular, NIF `51492312G`, Domicilio, Teléfono `+34 641208963`, párrafo RGPD y enlace "Volver al inicio".
+19:42:10 said  - ✅ El email viejo (`migueldemoramail@gmail.com`) ya no aparece en todo el sitio (0 coincidencias).
+19:42:12 said  **Las 3 cosas, resumido:**
+19:42:17 said  1. **`contacto.html`** — Frase nueva "Toca un botón para escribirme" justo encima de los botones. Los botones Email y WhatsApp siguen funcionando igual.
+19:42:23 said  2. **`contacto.html`** — El QR ahora se toca: abre WhatsApp con el mismo número del botón (`34641208963`). Se ve igual que antes.
+19:42:26 said  3. **`legal.html`** — El email es ahora `hola@migueldemora.studio`.
+19:42:32 said  Cada cambio lo comprobé leyéndolo de vuelta en el archivo, y busqué que no hubiera duplicados ni restos del email viejo. Es una comprobación del código, no del navegador.
+19:42:37 said  **Siguiente paso:** abre `contacto.html` y toca el QR y los dos botones. Si quieres, puedo abrir el sitio para que lo pruebes de aquí.
+19:42:37 note  The builder's turn ended (616004 tokens in, 37251 out)
+19:42:37 stage Checking the build…
+19:42:37 stage Checking the build (1 of 2): build…
+19:42:37 stage Checking the build (2 of 2): own-tests…
+19:42:37 done  Check build: Nothing to build: a static site.
+19:42:37 done  Check own-tests: No tests ran: Craft Anything doesn't know how to test this kind of project.
+19:42:37 stage Ready: Nothing to build: a static site · no tests ran.
+19:42:37 stage Ready: Nothing to build: a static site · no tests ran.
