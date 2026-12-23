@@ -873,3 +873,235 @@
 15:51:10 done  Check own-tests: No tests ran: Craft Anything doesn't know how to test this kind of project.
 15:51:10 stage Ready: Nothing to build: a static site · no tests ran.
 15:51:10 stage Ready: Nothing to build: a static site · no tests ran.
+--- Craft Anything 0.7.0: a run started 2026-12-22 16:06:27 UTC ---
+16:06:27 stage Getting the builder ready…
+16:06:28 stage Improving the build…
+16:06:30 note  Reading the investigation so far…
+16:06:30 note  Making room: summarising the earlier work…
+16:14:56 said  Voy a buscar cómo está hecho ese elemento para entender el problema.
+16:14:56 start build files search
+16:14:56 done  build files search: {"matches":[{"offset":0,"path":"COMO-EDITAR.md","text":"# Cómo editar tu web — Miguel De Mora · Filmmaker"},{"offset":12,"path":"COMO-EDITAR.md","text":"| `inde
+16:14:58 note  Making room: summarising the earlier work…
+16:17:57 start build file read: index.html
+16:17:57 done  build file read: index.html: {"lines":14,"more":true,"offset":36,"path":"index.html","text":"\n <!-- Cabecera: logo + Filmmaker -->\n <section class=\"hero\">\n <a class=\"
+16:17:57 start build file read: contacto.html
+16:17:57 done  build file read: contacto.html: {"lines":14,"more":true,"offset":37,"path":"contacto.html","text":" </a>\n <div class=\"tagline\" aria-label=\"Filmmaker\">\n <span class
+16:17:57 note  Making room: summarising the earlier work…
+16:21:45 start build files search: styles.css
+16:21:45 done  build files search: styles.css: {"matches":[{"offset":107,"path":"styles.css","text":".tagline{"},{"offset":111,"path":"styles.css","text":".tagline .line{"},{"offset":115,"path":"styles.css",
+16:21:45 start build files search: styles.css
+16:21:45 done  build files search: styles.css: {"matches":[{"offset":118,"path":"styles.css","text":".tagline .word{"}],"more":false,"root":"styles.css"}
+16:21:45 note  Making room: summarising the earlier work…
+16:25:59 start build file read: styles.css
+16:25:59 done  build file read: styles.css: {"lines":30,"more":true,"offset":100,"path":"styles.css","text":".hero{text-align:center;padding:84px 0 46px}\n\n.hero-logo{\n width:clamp(200px,32vw,340px);he
+16:25:59 start build files search: styles.css
+16:25:59 done  build files search: styles.css: {"matches":[{"offset":423,"path":"styles.css","text":"@media (max-width:720px){"},{"offset":443,"path":"styles.css","text":"@media (prefers-reduced-motion: redu
+16:25:59 note  Making room: summarising the earlier work…
+16:35:43 said  Encontré la causa probable. Ahora reviso la regla de móvil (offset 423) para confirmar:
+16:35:43 start build file read: styles.css
+16:35:43 done  build file read: styles.css: {"lines":27,"more":true,"offset":420,"path":"styles.css","text":"\n/* ---------- responsive ---------- */\n\n@media (max-width:720px){\n .hero{padding:64px 0 3
+16:35:43 note  Making room: summarising the earlier work…
+16:45:49 said  I've confirmed it: the mobile media query (720px) only adjusts the `.hero` padding and does not touch `.tagline`, `.line`, `.word`, or `.hero-logo` at all. Therefore, the cause is in the basic rules: `flex-wrap:wrap` in `.tagline` + the fixed `width:74px` on the line. On narrow screens (e.g., 360px), `74 + 20 + text + 20 + 74` no longer fits, and the right-hand line gets pushed down.
+16:46:02 said  I'll do a quick final check to confirm that no other rule overrides `.line`/`.brand-link`/`.hero-logo`, and then I'll make the minimal fix:
+16:46:02 start build files search: styles.css
+16:46:02 done  build files search: styles.css: {"matches":[{"offset":111,"path":"styles.css","text":".tagline .line{"},{"offset":115,"path":"styles.css","text":".tagline .line:last-child{"}],"more":false,"ro
+16:46:02 start build files search: styles.css
+16:46:02 done  build files search: styles.css: {"matches":[{"offset":168,"path":"styles.css","text":".brand-link{display:block;text-decoration:none}"}],"more":false,"root":"styles.css"}
+16:46:02 start build files search: styles.css
+16:46:02 done  build files search: styles.css: {"matches":[{"offset":102,"path":"styles.css","text":".hero-logo{"},{"offset":253,"path":"styles.css","text":".subhead .hero-logo{width:clamp(200px,32vw,340px)}
+16:46:02 note  Making room: summarising the earlier work…
+16:50:18 note  Stopped.
+16:50:18 note  The builder's turn ended (510789 tokens in, 26144 out)
+16:50:18 stage Paused.
+--- Craft Anything 0.7.0: a run started 2026-12-23 14:48:33 UTC ---
+14:48:33 stage Getting the builder ready…
+14:48:33 stage Improving the build…
+14:48:35 note  Reading the investigation so far…
+14:50:04 start project list
+14:50:04 done  project list: {"count":4,"locations":["C:\\Users\\Miguel\\Documents\\Craft Anything","D:\\02_TRABAJO\\MiguelDeMora\\Web\\v02","D:\\02_TRABAJO\\MiguelDeMora\\Web\\v00"],"proje
+14:50:04 start core unknowns show
+14:50:04 done  core unknowns show: {"items":[],"total":0}
+14:50:04 start build files list
+14:50:04 done  build files list: {"entries":[{"bytes":8831,"path":"COMO-EDITAR.md"},{"bytes":13749,"path":"app.js"},{"path":"assets/"},{"bytes":3754,"path":"contacto.html"},{"bytes":3767,"path"
+14:50:06 note  Making room: summarising the earlier work…
+14:51:10 said  I found the project `v00` at `D:\02_TRABAJO\MiguelDeMora\Web\v00`, and it's showing "building" status. Let me check the build state and read the CSS to get the exact current rules before editing.
+14:51:10 start rebuild status
+14:51:10 done  rebuild status: {"last_check":{"artifacts":[],"at_ms":1797695470809,"check":"own-tests","note":"No tests ran: Craft Anything doesn't know how to test this kind of project.","pa
+14:51:10 start build file read: styles.css
+14:51:10 done  build file read: styles.css: {"lines":450,"more":false,"offset":0,"path":"styles.css","text":"/* ============================================================\n Miguel De Mora · Filmmaker\
+14:51:10 note  Making room: summarising the earlier work…
+14:53:18 said  I have the full picture of the tagline CSS now. Let me confirm the remaining details: the truncated end of `styles.css`, the HTML markup of the tagline, and whether `app.js` touches it at runtime.
+14:53:18 start build file read: styles.css
+14:53:18 done  build file read: styles.css: {"lines":50,"more":false,"offset":400,"path":"styles.css","text":".back-link{\n display:inline-flex;align-items:center;gap:8px;\n margin:0 0 8px;padding:0 22p
+14:53:18 start build file read: index.html
+14:53:18 done  build file read: index.html: {"lines":85,"more":false,"offset":0,"path":"index.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"viewport
+14:53:18 start build files search: app.js
+14:53:18 done  build files search: app.js: {"matches":[],"more":false,"root":"app.js"}
+14:53:18 note  Making room: summarising the earlier work…
+15:04:26 said  The tagline markup is confirmed as static HTML with two spans, and `app.js` doesn't modify it. Now I'll check whether `contacto.html` uses the same pattern and rule out any runtime changes to the hero section.
+15:04:26 start build file read: contacto.html
+15:04:26 done  build file read: contacto.html: {"lines":111,"more":false,"offset":0,"path":"contacto.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"view
+15:04:26 start build files search
+15:04:26 done  build files search: {"matches":[{"offset":38,"path":"contacto.html","text":"<div class=\"tagline\" aria-label=\"Filmmaker\">"},{"offset":42,"path":"index.html","text":"<div class=\
+15:04:26 start build files search: app.js
+15:04:26 done  build files search: app.js: {"matches":[],"more":false,"root":"app.js"}
+15:04:26 note  Making room: summarising the earlier work…
+15:08:28 said  I've confirmed the tagline appears in both HTML files and that the JS file doesn't touch it, so this is purely a CSS issue. Now I'll check the exact CSS formatting around line 107 to make the edit safely.
+15:08:28 start build file read: styles.css
+15:08:28 done  build file read: styles.css: {"lines":35,"more":true,"offset":100,"path":"styles.css","text":".hero{text-align:center;padding:84px 0 46px}\n\n.hero-logo{\n width:clamp(200px,32vw,340px);he
+15:08:28 note  Making room: summarising the earlier work…
+15:11:45 said  I've confirmed the exact rule. Now I'll change `flex-wrap:wrap` to `flex-wrap:nowrap` in the tagline styles, which prevents the lines from dropping and lets them shrink to fit instead.
+15:11:45 start build file edit: styles.css
+15:11:45 done  build file edit: styles.css: {"edited":"styles.css","replaced":1}
+15:11:45 note  Making room: summarising the earlier work…
+15:14:06 said  The CSS fix is in. Now let me check what project/build tools are available to re-run the verification.
+15:14:06 start list toolsets
+15:14:06 done  list toolsets: Listed toolsets
+15:14:06 note  Making room: summarising the earlier work…
+15:19:15 said  All toolsets are already enabled. Let me check the project status and whether a build/verify tool applies to this folder.
+15:19:15 start project list
+15:19:15 done  project list: {"count":4,"locations":["C:\\Users\\Miguel\\Documents\\Craft Anything","D:\\02_TRABAJO\\MiguelDeMora\\Web\\v02","D:\\02_TRABAJO\\MiguelDeMora\\Web\\v00"],"proje
+15:19:15 start rebuild status
+15:19:15 done  rebuild status: {"last_check":{"artifacts":[],"at_ms":1797695470809,"check":"own-tests","note":"No tests ran: Craft Anything doesn't know how to test this kind of project.","pa
+15:19:15 note  Making room: summarising the earlier work…
+15:25:59 said  The v00 project is a plain HTML/CSS project (status "building", currently not running a build). Now I'll trigger the verify check for it and re-read the key file sections fresh so I can cite them accurately.
+15:25:59 start rebuild check
+15:25:59 FAIL  rebuild check: This builder can't check its own work while it builds.
+15:25:59 start build files search
+15:25:59 done  build files search: {"matches":[{"offset":38,"path":"contacto.html","text":"<div class=\"tagline\" aria-label=\"Filmmaker\">"},{"offset":42,"path":"index.html","text":"<div class=\
+15:25:59 start build file read: styles.css
+15:25:59 done  build file read: styles.css: {"lines":40,"more":true,"offset":95,"path":"styles.css","text":"}\n.skip:focus-visible{top:16px}\n\n/* ---------- cabecera (hero) ---------- */\n\n.hero{text-al
+15:25:59 note  Making room: summarising the earlier work…
+15:32:53 said  The fix is confirmed on disk — `styles.css` line 107-109 now has `flex-wrap:nowrap`. Let me finish the remaining static checks before writing the summary.
+15:32:53 start build files search
+15:32:53 done  build files search: {"matches":[{"offset":0,"path":"COMO-EDITAR.md","text":"# Cómo editar tu web — Miguel De Mora · Filmmaker"},{"offset":12,"path":"COMO-EDITAR.md","text":"| `inde
+15:32:53 start build files search
+15:32:53 done  build files search: {"matches":[{"offset":29,"path":"styles.css","text":"overflow-x:hidden;"}],"more":false,"root":"."}
+15:32:53 start build file read: index.html
+15:32:53 done  build file read: index.html: {"lines":10,"more":true,"offset":37,"path":"index.html","text":" <!-- Cabecera: logo + Filmmaker -->\n <section class=\"hero\">\n <a class=\"br
+15:32:53 start build file read: styles.css
+15:32:53 done  build file read: styles.css: {"lines":40,"more":true,"offset":0,"path":"styles.css","text":"/* ============================================================\n Miguel De Mora · Filmmaker\n
+15:32:53 note  Making room: summarising the earlier work…
+15:36:17 said  Done — here's the whole story in plain words.
+15:36:17 said  ## The answer
+15:36:19 said  The tagline fix is **done on disk**: one line of CSS changed from `flex-wrap:wrap` to `flex-wrap:nowrap`. That's the entire fix — no HTML or JavaScript touched.
+15:36:20 said  ## What was actually happening
+15:36:21 said  The tagline is a little row built from three pieces sitting side by side:
+15:36:21 said  ```
+15:36:22 said  |—line—| Filmmaker |—line—|
+15:36:22 said  ```
+15:36:27 said  On a wide screen there's plenty of room and all three sit on one row. On a narrow phone screen there isn't. The CSS rule for the row said `flex-wrap:wrap`, which is permission to "drop things to a new row when it gets crowded" — so the right-hand line dropped down and you saw:
+15:36:27 said  ```
+15:36:27 said  |—line—| Filmmaker
+15:36:27 said  |—line—|
+15:36:28 said  ```
+15:36:32 said  The fix simply revokes that permission: `nowrap` means "keep them on one row, no matter what." Since the two decorative lines are empty and flexible, the browser can let them shrink a little to make room, and the word "Filmmaker" (one solid, unbreakable word) stays in the middle.
+15:36:32 said  ## The exact change
+15:36:34 said  In `styles.css`, the `.tagline` rule (lines 107–110):
+15:36:34 said  ```css
+15:36:34 said  .tagline{
+15:36:34 said  margin-top:26px;
+15:36:35 said  display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:nowrap; /* was: flex-wrap:wrap */
+15:36:35 said  }
+15:36:36 said  ```
+15:36:38 said  That's it. Both pages are covered by this one rule, because both use the identical markup — `index.html` line 42 and `contacto.html` line 38.
+15:36:39 said  ## Honest status of the build and checking
+15:36:41 said  - This site has **no build step** — it's plain HTML/CSS that a browser reads directly, so there's nothing to compile and nothing to "rebuild" in a code sense.
+15:36:45 said  - Craft Anything's automatic check for this project is **skipped** — it reports "No tests ran: Craft Anything doesn't know how to test this kind of project." So there is **no green automated pass I can show you** for this change, and I won't pretend there is one.
+15:36:48 said  - I also tried the mid-turn self-check while the project was in its `building` state, and it refuses to run there ("can't check its own work while it builds"). So: verified by reading the files, not by an automated pass.
+15:36:50 said  - The only check that really matters for *this* change is **visual**: what it looks like at phone width. That's the one step left.
+15:36:53 said  One note on my sources: the file-reading tools in this session didn't return evidence IDs, so I'm citing concrete file names and line numbers instead, and I'll flag where a claim is a guess rather than something I read directly.
+15:36:54 said  ## What I observed (read directly from the files)
+15:36:56 said  - `styles.css` line 109 now reads `flex-wrap:nowrap` (was `wrap`) — the fix is in place.
+15:36:58 said  - `styles.css` lines 111–117: the two `.line` elements are 74px decorative bars with gradient fills; they're empty, so they can shrink.
+15:37:00 said  - `styles.css` lines 118–122: the `.word` uses one unbreakable word "Filmmaker," centered with a compensating `text-indent`.
+15:37:02 said  - `index.html` lines 42–45 and `contacto.html` lines 38–40: both pages contain the identical three-part tagline markup.
+15:37:04 said  - `styles.css` line 29: `body{overflow-x:hidden}` exists, but it's only a safety net against horizontal scrolling — not the cause and not the fix.
+15:37:06 said  - The word "Filmmaker" in `app.js` appears only in the file's header comment — the script doesn't build the tagline; it's static HTML.
+15:37:07 said  ## What I infer (reasoned from what I read, not directly seen)
+15:37:10 said  - With `nowrap`, the browser keeps all three pieces on one row and lets the empty line spans shrink slightly at ~360px, keeping the word centered. I can't prove the exact pixel widths without rendering the page.
+15:37:11 said  - The fix will behave the same on both pages, since both share one rule and identical markup.
+15:37:12 said  ## What's still unknown
+15:37:13 said  - What the tagline actually looks like on a real 360px-wide screen — line lengths, centering, and overall feel need your eyes.
+15:37:15 said  - Whether the slightly shorter decorative lines at phone width look as good as you want (a design choice only you can make).
+15:37:16 said  ## Next step
+15:37:19 said  Open the page on your phone (or set your browser's window to ~360px wide) and check that the tagline stays on one line — `— Filmmaker —`. If the lines look too short at that width, tell me and I'll widen them; if it looks right, you're done.
+15:37:19 note  The builder's turn ended (953633 tokens in, 67706 out)
+15:37:19 stage Checking the build…
+15:37:19 stage Checking the build (1 of 2): build…
+15:37:19 stage Checking the build (2 of 2): own-tests…
+15:37:19 done  Check build: Nothing to build: a static site.
+15:37:19 done  Check own-tests: No tests ran: Craft Anything doesn't know how to test this kind of project.
+15:37:19 stage Ready: Nothing to build: a static site · no tests ran.
+15:37:19 stage Ready: Nothing to build: a static site · no tests ran.
+--- Craft Anything 0.7.0: a run started 2026-12-23 17:07:52 UTC ---
+17:07:52 stage Getting the builder ready…
+17:07:52 stage Improving the build…
+17:07:54 note  Reading the investigation so far…
+17:07:54 note  Making room: summarising the earlier work…
+17:09:24 start build files list
+17:09:24 done  build files list: {"entries":[{"bytes":8831,"path":"COMO-EDITAR.md"},{"bytes":13749,"path":"app.js"},{"path":"assets/"},{"bytes":3754,"path":"contacto.html"},{"bytes":3767,"path"
+17:09:24 start build files search
+17:09:24 done  build files search: {"matches":[{"offset":16,"path":"COMO-EDITAR.md","text":"| `legal.html` | Aviso legal: titular, NIF, domicilio, email, teléfono y alojamiento. |"},{"offset":156
+17:09:24 start build files search
+17:09:24 done  build files search: {"matches":[],"more":false,"root":"."}
+17:09:24 start build files search
+17:09:24 done  build files search: {"matches":[],"more":false,"root":"."}
+17:09:26 note  Making room: summarising the earlier work…
+17:11:56 said  The site's own manual says the legal notice should be on all pages, but the folder only contains two HTML files. Let me check what's currently in place.
+17:11:56 start build file read: index.html
+17:11:56 done  build file read: index.html: {"lines":85,"more":false,"offset":0,"path":"index.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"viewport
+17:11:56 start build file read: contacto.html
+17:11:56 done  build file read: contacto.html: {"lines":111,"more":false,"offset":0,"path":"contacto.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"view
+17:11:56 note  Making room: summarising the earlier work…
+17:13:59 said  I found that neither page footer has an "Aviso legal" link, so I need to add one. Now I'll check how the footer and small text are styled to match the notice to the site.
+17:13:59 start build files search: styles.css
+17:13:59 done  build files search: styles.css: {"matches":[{"offset":196,"path":"styles.css","text":"#footer{"},{"offset":202,"path":"styles.css","text":"#footer .wrap{display:flex;align-items:center;justify
+17:13:59 note  Making room: summarising the earlier work…
+17:19:29 start build file read: styles.css
+17:19:29 done  build file read: styles.css: {"lines":450,"more":false,"offset":0,"path":"styles.css","text":"/* ============================================================\n Miguel De Mora · Filmmaker\
+17:19:29 note  Making room: summarising the earlier work…
+17:22:42 said  I found that `styles.css` already has the styling for the legal footer link and legal page, so I just need to add the `legal.html` file and the footer link to both pages. Let me check the exact structure of contacto.html to match it.
+17:22:42 start build file read: contacto.html
+17:22:42 done  build file read: contacto.html: {"lines":111,"more":false,"offset":0,"path":"contacto.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"view
+17:22:42 note  Making room: summarising the earlier work…
+17:26:35 start build file read: index.html
+17:26:35 done  build file read: index.html: {"lines":85,"more":false,"offset":0,"path":"index.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"viewport
+17:26:35 note  Making room: summarising the earlier work…
+17:30:47 said  I have index.html fresh. Let me re-read contacto.html to get its exact subpage markup (subhead, back-link) so legal.html mirrors it precisely.
+17:30:47 start build file read: contacto.html
+17:30:47 done  build file read: contacto.html: {"lines":111,"more":false,"offset":0,"path":"contacto.html","text":"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=\"view
+17:30:47 note  Making room: summarising the earlier work…
+17:38:06 said  I have the exact subpage shell. The design clearly already expects this feature — `styles.css` ships with `.legal` (the notice card) and `.foot-legal` (a footer link) classes that nothing currently uses, and `COMO-EDITAR.md` documents `legal.html` with the link in every footer. So I'll restore it the intended way: a new `legal.html` reusing those existing classes (no new CSS), plus a "Aviso legal" footer link on the two existing pages.
+17:38:58 said  Making all three changes now:
+17:38:58 start build file edit: index.html
+17:38:58 done  build file edit: index.html: {"edited":"index.html","replaced":1}
+17:38:58 start build file edit: contacto.html
+17:38:58 done  build file edit: contacto.html: {"edited":"contacto.html","replaced":1}
+17:38:58 start build file write: legal.html
+17:38:58 done  build file write: legal.html: {"bytes":3514,"written":"legal.html"}
+17:38:58 note  Making room: summarising the earlier work…
+17:41:36 said  All three applied. Now verifying with fresh searches (previously `LSSI` and `Fuentemar` matched nothing; now they should hit the new page):
+17:41:36 start build files search
+17:41:36 done  build files search: {"matches":[{"offset":60,"path":"legal.html","text":"<p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Inf
+17:41:36 start build files search
+17:41:36 done  build files search: {"matches":[{"offset":16,"path":"COMO-EDITAR.md","text":"| `legal.html` | Aviso legal: titular, NIF, domicilio, email, teléfono y alojamiento. |"},{"offset":156
+17:41:36 note  Making room: summarising the earlier work…
+17:44:30 said  Listo. El **Aviso legal** ha vuelto, y lo he comprobado con nuevas búsquedas (antes "LSSI" no aparecía en ningún archivo; ahora sí, en la página nueva).
+17:44:31 said  **Qué he hecho:**
+17:44:35 said  - **Nueva página `legal.html`** con todo el texto del aviso (titular, NIF, domicilio, email, teléfono, y la nota de alojamiento/RGPD), usando los estilos que ya estaban en `styles.css` (la tarjeta `.legal`) — no he inventado estilos nuevos.
+17:44:37 said  - **Enlace "Aviso legal"** en el pie de `index.html` y `contacto.html`, como indica vuestro manual `COMO-EDITAR.md` ("el enlace 'Aviso legal' está en el pie de todas").
+17:44:40 said  - El correo dentro del aviso lo he dejado exactamente como en vuestro texto, pero lo he enlazado para que se copie con un clic.
+17:44:41 said  **Tres cosas que conviene que miréis:**
+17:44:44 said  1. **Dos correos distintos**: el aviso legal dice `migueldemoramail@gmail.com`, pero la página de contacto usa `hola@migueldemora.studio`. Los he dejado como estaban; decidme cuál es el "oficial" y lo pongo igual en los dos sitios.
+17:44:48 said  2. **Una foto que parece faltar**: `index.html` menciona `attachments/picture-1.png`, pero no veo esa carpeta en el proyecto — quizá por eso no aparece la foto. Si la tenéis, decídme dónde.
+17:44:50 said  3. **Lo que NO he tocado** (estaba fuera de lo que me pedisteis): `studio.html`, `sobre-mi.html` y el enlace a Google Maps de Fuentemar. Si queréis, seguimos con eso después.
+17:44:53 said  **Siguiente paso:** ¿queréis que abra la página `legal.html` para que la veáis tal cual, o prefiero primero dejar los dos correos iguales?
+17:44:53 note  The builder's turn ended (877097 tokens in, 64815 out)
+17:44:53 stage Checking the build…
+17:44:53 stage Checking the build (1 of 2): build…
+17:44:53 stage Checking the build (2 of 2): own-tests…
+17:44:53 done  Check build: Nothing to build: a static site.
+17:44:53 done  Check own-tests: No tests ran: Craft Anything doesn't know how to test this kind of project.
+17:44:53 stage Ready: Nothing to build: a static site · no tests ran.
+17:44:53 stage Ready: Nothing to build: a static site · no tests ran.
